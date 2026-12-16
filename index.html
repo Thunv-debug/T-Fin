@@ -312,7 +312,6 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
                         <span class="tfin-brand-title font-display font-extrabold text-base tracking-tight text-[#0B2D52]">T-Fin</span>
-                        <span id="sample-data-badge" class="hidden text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-amber-100 text-amber-800 shrink-0">Mẫu</span>
                     </div>
                     <div class="flex items-center gap-1">
                         <p class="tfin-brand-tagline text-[10px] italic font-medium text-[#12B886] truncate">Take Control of Your Money.</p>
@@ -360,7 +359,7 @@
                         <div class="border-t border-slate-100 my-1"></div>
                         <button type="button" onclick="confirmResetSample()" class="w-full px-4 py-3 text-left text-sm font-semibold text-amber-700 hover:bg-amber-50 flex items-center gap-3">
                             <i class="fa-solid fa-rotate-left w-4"></i>
-                            <span>Nạp lại dữ liệu mẫu 2026</span>
+                            <span>Nạp lại dữ liệu mặc định 2026</span>
                         </button>
                         <button type="button" onclick="confirmWipeAll()" class="w-full px-4 py-3 text-left text-sm font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-3">
                             <i class="fa-solid fa-trash-can w-4"></i>
@@ -2334,8 +2333,8 @@
         function confirmResetSample() {
             document.getElementById('header-dropdown').classList.add('hidden');
             openConfirm(
-                'Nạp lại dữ liệu mẫu 2026?',
-                'Dữ liệu hiện tại sẽ được thay thế bằng bộ dữ liệu mẫu năm 2026 để trải nghiệm lại toàn bộ biểu đồ.',
+                'Nạp lại dữ liệu mặc định 2026?',
+                'Dữ liệu hiện tại sẽ được thay thế bằng bộ dữ liệu mặc định năm 2026 để trải nghiệm lại toàn bộ biểu đồ.',
                 () => {
                     const keepTheme = state.themeConfig;
                     state = createSampleState();
@@ -2343,7 +2342,7 @@
                     saveState();
                     updateHeaderMonthLabel();
                     refreshActiveScreen();
-                    showToast('Đã nạp dữ liệu mẫu 2026');
+                    showToast('Đã nạp dữ liệu mặc định 2026');
                 }
             );
         }
