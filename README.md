@@ -1,2 +1,2 @@
-# T-Fin
-Take Control Of Your Money
+# Hanzi
+Học đi để cafe với Bình caca
