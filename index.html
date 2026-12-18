@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#EA580C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Hánzi" />
+  <meta name="description" content="Hánzi — Học đi để hẹn cafe với bác Tập! Ứng dụng học tiếng Trung sơ cấp cho người Việt." />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="" />
+  <link id="dynamic-manifest" rel="manifest" />
+  <title>Hánzi · Học đi để hẹn cafe với bác Tập</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#EA580C',
+            cream: '#FFF7ED',
+            sage: '#FED7AA',
+            peach: '#FDBA74'
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', '"PingFang SC"', '"Noto Sans SC"', '"Microsoft YaHei"', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+            zh: ['"PingFang SC"', '"Noto Sans SC"', '"Microsoft YaHei"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --brand: #EA580C;
+      --brand-deep: #C2410C;
+      --cream: #FFF7ED;
+      --card-bg: #FFFFFF;
+      --card-soft: #FFEDD5;
+      --ink-primary: #1C1917;
+      --ink-secondary: #44403C;
+      --ink-muted: #7C2D12;
+      --border-strong: rgba(234, 88, 12, 0.24);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font-mobile-safe: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-zh-safe: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(234, 88, 12, 0.16);
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      font-size: 16px;
+      font-family: var(--font-mobile-safe);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--cream);
+      color: var(--ink-primary);
+      font-family: var(--font-mobile-safe);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      line-height: 1.5;
+      background-image:
+        radial-gradient(circle at 90% 4%, rgba(251, 146, 60, 0.25), transparent 36%),
+        radial-gradient(circle at 8% 20%, rgba(253, 186, 116, 0.26), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(234, 88, 12, 0.14), transparent 40%);
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    .app-shell {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding-bottom: calc(104px + var(--safe-bottom));
+    }
+
+    .hanzi-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: 0 10px 24px -14px rgba(234, 88, 12, 0.24);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .brand-hero {
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 55%, #C2410C 100%);
+      color: #FFFFFF;
+      border-radius: 26px;
+      border: 1.5px solid #FDBA74;
+      box-shadow: 0 16px 32px -12px rgba(234, 88, 12, 0.38);
+    }
+
+    .hanzi-text {
+      font-family: var(--font-zh-safe);
+      letter-spacing: 0.01em;
+    }
+
+    .icon-svg {
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .icon-badge-lg {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(234, 88, 12, 0.22);
+    }
+
+    .horizontal-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .horizontal-scroll::-webkit-scrollbar { display: none; }
+
+    .chip-btn {
+      flex: 0 0 auto;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1.5px solid rgba(234, 88, 12, 0.26);
+      background: #FFFFFF;
+      color: #9A3412;
+      cursor: pointer;
+      min-height: 40px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .chip-btn.active {
+      background: #EA580C;
+      color: #FFFFFF;
+      border-color: #C2410C;
+      box-shadow: 0 6px 14px -6px rgba(234, 88, 12, 0.52);
+    }
+
+    .btn-primary {
+      background: #EA580C;
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      border: 1.5px solid #C2410C;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    .btn-primary:hover { background: #C2410C; }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-soft {
+      background: #FFEDD5;
+      color: #7C2D12;
+      border-radius: 16px;
+      padding: 11px 16px;
+      font-weight: 800;
+      font-size: 14px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      border: 1.5px solid #FB923C;
+      transition: transform 0.14s ease;
+    }
+    .btn-soft:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      background: #FFF7ED;
+      color: #9A3412;
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-weight: 700;
+      font-size: 13.5px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      border: 1.5px solid rgba(234, 88, 12, 0.24);
+      transition: all 0.14s ease;
+    }
+    .btn-ghost:hover { background: #FFEDD5; }
+    .btn-ghost:active { transform: scale(0.98); }
+
+    .ios-tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: #FFFFFF;
+      border-top: 1.5px solid rgba(234, 88, 12, 0.24);
+      box-shadow: 0 -6px 20px -10px rgba(234, 88, 12, 0.22);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .ios-tabbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 6px 6px 8px;
+    }
+
+    .tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 4px;
+      border-radius: 16px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: #44403C;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 60px;
+      transition: all 0.16s ease;
+    }
+
+    .tab-item svg.tab-icon {
+      width: 24px;
+      height: 24px;
+      stroke-width: 2;
+      transition: transform 0.16s ease;
+    }
+
+    .tab-item.active {
+      color: #7C2D12;
+      background: #FFEDD5;
+      border-color: #FB923C;
+      font-weight: 800;
+      box-shadow: 0 6px 14px -8px rgba(124, 45, 18, 0.35);
+    }
+
+    .tab-item.active svg.tab-icon {
+      transform: translateY(-1px) scale(1.06);
+      color: #EA580C;
+    }
+
+    .avatar-frame {
+      width: 74px;
+      height: 74px;
+      border-radius: 22px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2.5px solid #FFEDD5;
+      box-shadow: 0 10px 20px -8px rgba(124, 45, 18, 0.35);
+      background: #FFF7ED;
+    }
+    .avatar-frame img, .header-avatar img, .app-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 16%;
+      display: block;
+    }
+
+    .header-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1.5px solid #EA580C;
+      background: #FFF7ED;
+    }
+
+    .app-logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1.5px solid #EA580C;
+      box-shadow: 0 4px 12px -4px rgba(234, 88, 12, 0.35);
+      background: #FFF7ED;
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      z-index: 80;
+      background: #EA580C;
+      color: #FFFFFF;
+      border: 1.5px solid #FFEDD5;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 26px -8px rgba(154, 52, 18, 0.55);
+      transition: transform 0.25s ease;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+      pointer-events: none;
+    }
+    .toast-banner.show { transform: translateX(-50%) translateY(0); }
+
+    .poodle-runner {
+      position: fixed;
+      width: 104px;
+      height: 104px;
+      pointer-events: none;
+      z-index: 75;
+      filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.28));
+      will-change: transform;
+      animation: poodleBounce 0.26s ease-in-out infinite alternate;
+    }
+    .poodle-leg-front {
+      transform-origin: 44px 88px;
+      animation: poodleLegSwingA 0.22s ease-in-out infinite alternate;
+    }
+    .poodle-leg-back {
+      transform-origin: 80px 88px;
+      animation: poodleLegSwingB 0.22s ease-in-out infinite alternate;
+    }
+    @keyframes poodleBounce {
+      from { margin-top: 0px; }
+      to { margin-top: -14px; }
+    }
+    @keyframes poodleLegSwingA {
+      from { transform: rotate(-28deg); }
+      to { transform: rotate(32deg); }
+    }
+    @keyframes poodleLegSwingB {
+      from { transform: rotate(30deg); }
+      to { transform: rotate(-26deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Modal tra từ vựng nhanh -->
+  <div id="quick-dict-modal" class="fixed inset-0 z-50 hidden bg-[#1C1917]/65 backdrop-blur-sm flex items-start justify-center p-4 pt-12">
+    <div class="w-full max-w-lg bg-white border-2 border-[#EA580C] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[82vh]">
+      <div class="p-4 bg-[#EA580C] text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <svg class="icon-svg w-5 h-5 text-[#FFEDD5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <h2 class="text-base font-extrabold">Tra từ vựng nhanh</h2>
+        </div>
+        <button type="button" onclick="closeQuickDictModal()" class="px-3 py-1 rounded-full bg-white/20 text-white text-xs font-extrabold cursor-pointer border border-white/35">Đóng</button>
+      </div>
+      <div class="p-4 border-b border-[#EA580C]/15 bg-[#FFF7ED] space-y-2.5">
+        <div class="flex items-center gap-2">
+          <button type="button" id="quick-dict-mode-vi2zh" onclick="setQuickDictMode('vi2zh')" class="chip-btn active flex-1 text-center text-xs py-1.5 min-h-[36px]">Việt - Trung</button>
+          <button type="button" id="quick-dict-mode-zh2vi" onclick="setQuickDictMode('zh2vi')" class="chip-btn flex-1 text-center text-xs py-1.5 min-h-[36px]">Trung - Việt</button>
+        </div>
+        <input id="quick-dict-input" type="search" oninput="renderQuickDictResults()" placeholder="Nhập nghĩa tiếng Việt (ví dụ: xin chào, trà)..." class="w-full px-4 py-2.5 rounded-2xl border-[1.5px] border-[#EA580C]/30 bg-white text-sm font-semibold text-[#1C1917] focus:outline-none focus:border-[#EA580C]" />
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs font-bold text-[#7C2D12]">Tốc độ đọc:</span>
+          <div class="flex items-center gap-1.5" data-speed-group>
+            <button type="button" data-speed="0.25" onclick="setSpeechRate(0.25)" class="chip-btn text-xs py-1 px-2.5 min-h-[32px]">0.25x</button>
+            <button type="button" data-speed="0.5" onclick="setSpeechRate(0.5)" class="chip-btn text-xs py-1 px-2.5 min-h-[32px]">0.5x</button>
+            <button type="button" data-speed="0.75" onclick="setSpeechRate(0.75)" class="chip-btn text-xs py-1 px-2.5 min-h-[32px]">0.75x</button>
+            <button type="button" data-speed="1" onclick="setSpeechRate(1)" class="chip-btn text-xs py-1 px-2.5 min-h-[32px]">1x</button>
+          </div>
+        </div>
+      </div>
+      <div id="quick-dict-results" class="p-4 overflow-y-auto space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Thiệp chúc mừng + Đàn chó Poodle trắng chạy quanh màn hình -->
+  <div id="celebration-modal" class="fixed inset-0 z-[70] hidden bg-[#EA580C]/35 backdrop-blur-sm flex items-center justify-center p-4 overflow-hidden">
+    <div id="poodle-stage" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+    <div class="relative z-20 w-full max-w-md rounded-3xl bg-[#FFFDF7] border-[3px] border-[#FDBA74] shadow-2xl p-6 sm:p-8 text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFEDD5] text-[#9A3412] flex items-center justify-center border-2 border-[#FB923C] shadow-md text-3xl">
+        🐩
+      </div>
+      <span id="celebration-score" class="inline-block px-3.5 py-1 rounded-full bg-[#FED7AA] text-[#7C2D12] text-xs font-extrabold border border-[#FB923C]">
+        10 / 10 câu đúng
+      </span>
+      <h2 id="celebration-title" class="text-2xl sm:text-3xl font-extrabold text-[#1C1917] leading-tight">
+        Chị Hằng giỏi quá! Chúng Chó chúc mừng Chị!
+      </h2>
+      <div class="pt-2 flex flex-wrap justify-center gap-2.5">
+        <button type="button" onclick="closeCelebrationModal()" class="btn-primary">
+          <span>Nhận lời khen &amp; tiếp tục</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#FFFFFF]/95 backdrop-blur-md border-b-[1.5px] border-[#EA580C]/20 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="switchTab('home')" aria-label="Logo Hánzi" class="app-logo-badge cursor-pointer">
+          <img class="hanzi-logo-img" src="" alt="Logo Hánzi Poodle" />
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-[#1C1917] text-[17px] tracking-tight">Hánzi</span>
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#FFEDD5] text-[#9A3412] border border-[#FB923C]">你好</span>
+          </div>
+          <p class="text-xs font-semibold text-[#9A3412] truncate">Học đi để hẹn cafe với bác Tập</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openQuickDictModal()" aria-label="Tra từ vựng nhanh" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#FFF7ED] text-[#9A3412] border-[1.5px] border-[#EA580C]/25 cursor-pointer">
+          <svg class="icon-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#FED7AA] text-[#9A3412] border border-[#FB923C] text-xs font-extrabold">
+          <span id="header-streak-count">1 ngày</span>
+        </span>
+        <button type="button" onclick="continueLearning()" class="header-avatar cursor-pointer" title="Tiếp tục học">
+          <img class="hanzi-logo-img" src="" alt="Shortcut học nhanh Poodle" />
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell px-4 pt-4">
+    <!-- 1. TRANG CHỦ -->
+    <section id="view-home" class="view-section space-y-4">
+      <div class="brand-hero p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="relative shrink-0">
+              <div class="avatar-frame">
+                <img id="user-profile-avatar-img" src="" alt="Ảnh đại diện chó Poodle" />
+              </div>
+              <button type="button" onclick="triggerUserAvatarUpload()" class="mt-1.5 w-full py-1 px-2 rounded-lg bg-[#FFEDD5] text-[#7C2D12] border border-[#FB923C] text-[10.5px] font-extrabold cursor-pointer text-center">Đổi ảnh</button>
+              <input id="user-avatar-file-input" type="file" accept="image/*" onchange="handleUserAvatarFileChange(event)" class="hidden" />
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] uppercase tracking-wider text-[#FFEDD5] font-extrabold">Học đi để hẹn cafe với bác Tập</p>
+              <div class="flex items-center gap-2 mt-1 flex-wrap">
+                <h1 id="greeting-title" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight truncate">Xin chào, Minh!</h1>
+                <button type="button" onclick="openNameModal()" class="text-xs px-3 py-1 rounded-full bg-[#FFEDD5] text-[#7C2D12] font-extrabold cursor-pointer">Đổi tên</button>
+                <button type="button" onclick="resetUserAvatarToDefault()" class="text-xs px-2.5 py-1 rounded-full bg-white/20 text-white font-bold cursor-pointer border border-white/40">Ảnh gốc</button>
+              </div>
+              <p class="text-xs sm:text-sm text-white font-medium mt-1">
+                Lộ trình sơ cấp HSK 1-2 · <span class="hanzi-text font-bold text-[#FFEDD5]">你好 (nǐ hǎo)</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 p-4 rounded-2xl bg-[#7C2D12]/55 backdrop-blur-sm border border-white/35">
+          <div class="flex items-center justify-between gap-2 text-xs sm:text-sm mb-2">
+            <span class="font-bold text-white">Mục tiêu hôm nay: <strong id="daily-goal-target" class="text-[#FED7AA] font-extrabold">3</strong> từ mới</span>
+            <span id="daily-goal-progress-text" class="font-extrabold text-[#FFEDD5]">0 / 3 (0%)</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-white/25 overflow-hidden border border-white/20">
+            <div id="daily-goal-bar" class="h-full rounded-full bg-[#FED7AA] transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <div class="flex items-center justify-between mt-3 gap-2">
+            <span id="daily-goal-status" class="text-xs text-[#FFEDD5] font-medium">Đánh dấu "Học" từ vựng để tăng tiến độ hôm nay.</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="adjustDailyGoal(-1)" class="px-3 py-1.5 rounded-xl bg-white text-[#9A3412] text-xs font-extrabold cursor-pointer">-1</button>
+              <button type="button" onclick="adjustDailyGoal(1)" class="px-3 py-1.5 rounded-xl bg-[#FED7AA] text-[#7C2D12] text-xs font-extrabold cursor-pointer">+1</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2.5">
+          <button type="button" onclick="continueLearning()" class="btn-soft flex-1 min-w-[160px]">
+            <span>Tiếp tục học</span>
+          </button>
+          <button type="button" onclick="switchTab('alphabet')" class="px-4 py-2.5 rounded-2xl bg-white text-[#9A3412] text-sm font-extrabold cursor-pointer min-h-[44px] inline-flex items-center justify-center gap-2 border border-[#FFEDD5]">
+            <span>Bảng chữ cái Pinyin</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+        <div class="hanzi-card p-3 sm:p-4 text-center flex flex-col items-center">
+          <div class="icon-badge-lg bg-[#FFEDD5] text-[#9A3412] mb-2 text-xl font-extrabold">🔥</div>
+          <p class="text-[11.5px] text-[#44403C] font-bold">Ngày liên tục</p>
+          <p id="stat-streak" class="text-2xl font-extrabold text-[#1C1917] mt-0.5">1</p>
+          <p class="text-[11px] text-[#9A3412] font-extrabold mt-0.5">Streak ngày</p>
+        </div>
+        <div class="hanzi-card p-3 sm:p-4 text-center flex flex-col items-center">
+          <div class="icon-badge-lg bg-[#FED7AA] text-[#7C2D12] mb-2 text-xl font-extrabold">📘</div>
+          <p class="text-[11.5px] text-[#44403C] font-bold">Từ đã học</p>
+          <p id="stat-vocab-learned" class="text-2xl font-extrabold text-[#1C1917] mt-0.5">0</p>
+          <p id="stat-vocab-total" class="text-[11px] text-[#57534E] font-bold mt-0.5">/ 60 từ</p>
+        </div>
+        <div class="hanzi-card p-3 sm:p-4 text-center flex flex-col items-center">
+          <div class="icon-badge-lg bg-[#EA580C] text-white mb-2 text-xl font-extrabold">🧩</div>
+          <p class="text-[11.5px] text-[#44403C] font-bold">Ngữ pháp xong</p>
+          <p id="stat-grammar-done" class="text-2xl font-extrabold text-[#1C1917] mt-0.5">0</p>
+          <p id="stat-grammar-total" class="text-[11px] text-[#9A3412] font-extrabold mt-0.5">/ 10 cấu trúc</p>
+        </div>
+      </div>
+
+      <div class="hanzi-card p-4 sm:p-5 border-l-[5px] border-l-[#EA580C]">
+        <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#9A3412]">Từ vựng tiếng Trung mỗi ngày</span>
+          <span id="wotd-topic" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#FFEDD5] text-[#7C2D12] border border-[#FB923C]">Chào hỏi</span>
+        </div>
+        <div id="word-of-the-day-box"></div>
+      </div>
+
+      <div id="name-editor-box" class="hanzi-card p-4 hidden">
+        <label for="input-username" class="block text-xs font-extrabold text-[#9A3412] mb-1.5">Tên hiển thị của bạn</label>
+        <div class="flex gap-2">
+          <input id="input-username" type="text" maxlength="24" placeholder="Ví dụ: Chị Hằng, Minh..." class="flex-1 px-3.5 py-2.5 rounded-2xl border-[1.5px] border-[#EA580C]/30 bg-white text-sm font-semibold text-[#1C1917]" />
+          <button type="button" onclick="saveUsername()" class="btn-primary">Lưu</button>
+          <button type="button" onclick="closeNameModal()" class="btn-ghost">Hủy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BẢNG CHỮ CÁI (PINYIN) -->
+    <section id="view-alphabet" class="view-section space-y-4 hidden">
+      <div class="hanzi-card p-4 sm:p-5 space-y-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#1C1917]">Bảng chữ cái Pinyin (Phiên âm tiếng Trung)</h2>
+          <p class="text-xs sm:text-sm text-[#44403C] font-medium">Chạm vào từng ô để nghe phát âm tiếng Trung (zh-CN).</p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button type="button" data-pin-tab="initials" onclick="setPinyinTab('initials')" class="chip-btn active">Thanh mẫu (23)</button>
+          <button type="button" data-pin-tab="finals" onclick="setPinyinTab('finals')" class="chip-btn">Vận mẫu (24)</button>
+          <button type="button" data-pin-tab="tones" onclick="setPinyinTab('tones')" class="chip-btn">4 Thanh điệu</button>
+        </div>
+      </div>
+      <div id="pinyin-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- 3. TỪ VỰNG -->
+    <section id="view-vocab" class="view-section space-y-4 hidden">
+      <div class="hanzi-card p-4 sm:p-5 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#1C1917]">Kho từ vựng tiếng Trung</h2>
+            <p class="text-xs sm:text-sm text-[#44403C] font-medium">Từ vựng giao tiếp thực tế HSK 1-2 kèm Pinyin</p>
+          </div>
+          <span id="vocab-filter-counter" class="text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#EA580C] text-white">0 từ</span>
+        </div>
+
+        <input id="vocab-search-input" type="search" oninput="renderVocabulary()" placeholder="Tìm chữ Hán, Pinyin (nihao), nghĩa Việt..." class="w-full px-4 py-3 rounded-2xl bg-[#FFF7ED] border-[1.5px] border-[#EA580C]/28 text-sm font-semibold text-[#1C1917]" />
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-vfilter="all" onclick="setVocabQuickFilter('all')" class="chip-btn active">Tất cả</button>
+          <button type="button" data-vfilter="favorite" onclick="setVocabQuickFilter('favorite')" class="chip-btn">Yêu thích</button>
+          <button type="button" data-vfilter="learned" onclick="setVocabQuickFilter('learned')" class="chip-btn">Đã học</button>
+          <button type="button" data-vfilter="unlearned" onclick="setVocabQuickFilter('unlearned')" class="chip-btn">Chưa học</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 flex-wrap pt-1 border-t border-[#EA580C]/15">
+          <span class="text-xs font-extrabold text-[#9A3412]">Tốc độ đọc:</span>
+          <div class="flex items-center gap-1.5" data-speed-group>
+            <button type="button" data-speed="0.25" onclick="setSpeechRate(0.25)" class="chip-btn text-xs py-1 px-3 min-h-[34px]">0.25x</button>
+            <button type="button" data-speed="0.5" onclick="setSpeechRate(0.5)" class="chip-btn text-xs py-1 px-3 min-h-[34px]">0.5x</button>
+            <button type="button" data-speed="0.75" onclick="setSpeechRate(0.75)" class="chip-btn text-xs py-1 px-3 min-h-[34px]">0.75x</button>
+            <button type="button" data-speed="1" onclick="setSpeechRate(1)" class="chip-btn text-xs py-1 px-3 min-h-[34px]">1x</button>
+          </div>
+        </div>
+
+        <div id="vocab-topic-chips" class="horizontal-scroll pt-1"></div>
+      </div>
+
+      <div id="vocab-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- 4. NGỮ PHÁP -->
+    <section id="view-grammar" class="view-section space-y-4 hidden">
+      <div class="hanzi-card p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#1C1917]">Ngữ pháp tiếng Trung cơ bản</h2>
+            <p class="text-xs sm:text-sm text-[#44403C] font-medium">10 cấu trúc nền tảng giao tiếp · Giải thích tiếng Việt dễ hiểu</p>
+          </div>
+          <span id="grammar-progress-pill" class="text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#FFEDD5] text-[#7C2D12] border border-[#FB923C]">0/10 xong</span>
+        </div>
+        <div id="grammar-selector-chips" class="horizontal-scroll pt-1"></div>
+      </div>
+
+      <div id="grammar-detail-card" class="hanzi-card p-5 space-y-4"></div>
+    </section>
+
+    <!-- 5. LUYỆN TẬP -->
+    <section id="view-practice" class="view-section space-y-4 hidden">
+      <div class="hanzi-card p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#1C1917]">Luyện tập tương tác (10 câu)</h2>
+            <p class="text-xs sm:text-sm text-[#44403C] font-medium">Hoàn thành bài để đón đàn chó Poodle trắng tương ứng số câu đúng! 🐩</p>
+          </div>
+          <button type="button" onclick="startPracticeQuiz(true)" class="btn-primary">
+            <span>Tạo bộ 10 câu mới</span>
+          </button>
+        </div>
+        <div id="practice-mode-chips" class="horizontal-scroll pt-1"></div>
+      </div>
+
+      <div id="practice-quiz-container" class="hanzi-card p-5"></div>
+
+      <div class="hanzi-card p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-extrabold text-[#1C1917]">Lịch sử luyện tập</h3>
+          <button type="button" onclick="clearPracticeHistory()" class="btn-ghost text-xs py-1.5 px-3 min-h-[36px]">Xóa lịch sử</button>
+        </div>
+        <div id="practice-history-list" class="space-y-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="ios-tabbar" aria-label="Điều hướng chính">
+    <div class="ios-tabbar-inner">
+      <button type="button" id="tab-home" onclick="switchTab('home')" class="tab-item active">
+        <svg class="icon-svg tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v6H4.5A1.5 1.5 0 0 1 3 20v-9.5Z"/>
+        </svg>
+        <span>Trang chủ</span>
+      </button>
+      <button type="button" id="tab-alphabet" onclick="switchTab('alphabet')" class="tab-item">
+        <svg class="icon-svg tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19 9.5 5 15 19"/>
+          <path d="M6.2 14.5h6.6"/>
+          <path d="M18.5 6v12"/>
+          <path d="m15.5 15 3 3 3-3"/>
+        </svg>
+        <span>Pinyin</span>
+      </button>
+      <button type="button" id="tab-vocab" onclick="switchTab('vocab')" class="tab-item">
+        <svg class="icon-svg tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/>
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M8.5 8h7.5"/>
+          <path d="M8.5 12h5.5"/>
+        </svg>
+        <span>Từ vựng</span>
+      </button>
+      <button type="button" id="tab-grammar" onclick="switchTab('grammar')" class="tab-item">
+        <svg class="icon-svg tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="2"/>
+          <rect x="13.5" y="3.5" width="7" height="7" rx="2"/>
+          <rect x="3.5" y="13.5" width="7" height="7" rx="2"/>
+          <path d="M17 13.5v7"/>
+          <path d="M13.5 17h7"/>
+        </svg>
+        <span>Ngữ pháp</span>
+      </button>
+      <button type="button" id="tab-practice" onclick="switchTab('practice')" class="tab-item">
+        <svg class="icon-svg tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h8.5"/>
+          <path d="m16.2 3.8 4 4L8.6 19.4l-4.6.6.6-4.6L16.2 3.8Z"/>
+        </svg>
+        <span>Luyện tập</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'hanzi_go_v4_clean';
+
+    const DEFAULT_AVATAR_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+        <defs>
+          <linearGradient id="orangeBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FB923C"/>
+            <stop offset="55%" stop-color="#EA580C"/>
+            <stop offset="100%" stop-color="#C2410C"/>
+          </linearGradient>
+        </defs>
+        <rect width="256" height="256" fill="url(#orangeBg)"/>
+        <circle cx="128" cy="248" r="92" fill="#9A3412"/>
+        <circle cx="62" cy="126" r="28" fill="#FFF7ED" stroke="#FED7AA" stroke-width="4"/>
+        <circle cx="58" cy="152" r="23" fill="#FFEDD5" stroke="#FED7AA" stroke-width="3"/>
+        <circle cx="194" cy="126" r="28" fill="#FFF7ED" stroke="#FED7AA" stroke-width="4"/>
+        <circle cx="198" cy="152" r="23" fill="#FFEDD5" stroke="#FED7AA" stroke-width="3"/>
+        <circle cx="128" cy="126" r="56" fill="#FFFFFF" stroke="#FED7AA" stroke-width="4"/>
+        <circle cx="102" cy="70" r="24" fill="#FFFFFF" stroke="#FED7AA" stroke-width="3"/>
+        <circle cx="128" cy="60" r="28" fill="#FFFFFF" stroke="#FED7AA" stroke-width="3"/>
+        <circle cx="154" cy="70" r="24" fill="#FFFFFF" stroke="#FED7AA" stroke-width="3"/>
+        <circle cx="106" cy="122" r="7.5" fill="#1C1917"/>
+        <circle cx="150" cy="122" r="7.5" fill="#1C1917"/>
+        <circle cx="108.5" cy="119.5" r="2.6" fill="#FFFFFF"/>
+        <circle cx="152.5" cy="119.5" r="2.6" fill="#FFFFFF"/>
+        <circle cx="92" cy="138" r="9" fill="#FB923C" opacity="0.4"/>
+        <circle cx="164" cy="138" r="9" fill="#FB923C" opacity="0.4"/>
+        <ellipse cx="128" cy="138" rx="10.5" ry="7.5" fill="#1C1917"/>
+        <path d="M112 154c9 11 23 11 32 0" stroke="#9A3412" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M104 184l24 12 24-12v22l-24-10-24 10z" fill="#F97316" stroke="#FFF7ED" stroke-width="2.5"/>
+      </svg>
+    `.trim();
+    const DEFAULT_AVATAR_DATA_URL = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(DEFAULT_AVATAR_SVG);
+
+    const POODLE_SVG = `
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <g class="poodle-leg-back">
+          <rect x="74" y="84" width="11" height="24" rx="5.5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+          <circle cx="80" cy="108" r="6.5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+        </g>
+        <g class="poodle-leg-front">
+          <rect x="38" y="84" width="11" height="24" rx="5.5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+          <circle cx="44" cy="108" r="6.5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+        </g>
+        <circle cx="28" cy="52" r="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+        <circle cx="26" cy="64" r="11" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+        <circle cx="92" cy="52" r="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+        <circle cx="94" cy="64" r="11" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+        <ellipse cx="60" cy="84" rx="28" ry="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+        <circle cx="92" cy="82" r="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+        <circle cx="60" cy="50" r="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+        <circle cx="48" cy="28" r="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+        <circle cx="60" cy="24" r="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+        <circle cx="72" cy="28" r="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+        <circle cx="51" cy="50" r="3.6" fill="#1E293B"/>
+        <circle cx="69" cy="50" r="3.6" fill="#1E293B"/>
+        <circle cx="52" cy="48.5" r="1.2" fill="#FFFFFF"/>
+        <circle cx="70" cy="48.5" r="1.2" fill="#FFFFFF"/>
+        <ellipse cx="60" cy="58" rx="4.5" ry="3.2" fill="#1E293B"/>
+        <circle cx="44" cy="58" r="4" fill="#FB923C" opacity="0.5"/>
+        <circle cx="76" cy="58" r="4" fill="#FB923C" opacity="0.5"/>
+        <path d="M52 72 L60 76 L68 72 L68 80 L60 76 L52 80 Z" fill="#EA580C"/>
+        <circle cx="45" cy="103" r="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+        <circle cx="75" cy="103" r="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      </svg>
+    `.trim();
+
+    const PINYIN_DATA = {
+      initials: [
+        { char: 'b', sound: '波', guide: 'Đọc giống chữ "b/p" không bật hơi' },
+        { char: 'p', sound: '坡', guide: 'Đọc "p" bật hơi mạnh' },
+        { char: 'm', sound: '摸', guide: 'Đọc giống chữ "m"' },
+        { char: 'f', sound: '佛', guide: 'Đọc giống chữ "ph"' },
+        { char: 'd', sound: '得', guide: 'Đọc giống chữ "t" không bật hơi' },
+        { char: 't', sound: '特', guide: 'Đọc giống chữ "th" bật hơi' },
+        { char: 'n', sound: '讷', guide: 'Đọc giống chữ "n"' },
+        { char: 'l', sound: '勒', guide: 'Đọc giống chữ "l"' },
+        { char: 'g', sound: '哥', guide: 'Đọc giống chữ "c/k" không bật hơi' },
+        { char: 'k', sound: '科', guide: 'Đọc giống chữ "kh" bật hơi' },
+        { char: 'h', sound: '喝', guide: 'Đọc giống chữ "h/kh" nhẹ' },
+        { char: 'j', sound: '基', guide: 'Đọc giống chữ "ch" mặt lưỡi' },
+        { char: 'q', sound: '欺', guide: 'Đọc giống "ch" bật hơi mạnh' },
+        { char: 'x', sound: '希', guide: 'Đọc giống chữ "x" nhẹ' },
+        { char: 'zh', sound: '知', guide: 'Uốn lưỡi, đọc giống "tr"' },
+        { char: 'ch', sound: '吃', guide: 'Uốn lưỡi, bật hơi mạnh' },
+        { char: 'sh', sound: '诗', guide: 'Uốn lưỡi, đọc giống "s"' },
+        { char: 'r', sound: '日', guide: 'Uốn lưỡi, đọc gần "r/d"' },
+        { char: 'z', sound: '资', guide: 'Đầu lưỡi thẳng, giống "ch/ts"' },
+        { char: 'c', sound: '雌', guide: 'Đầu lưỡi thẳng, bật hơi' },
+        { char: 's', sound: '思', guide: 'Đọc giống chữ "x"' },
+        { char: 'y', sound: '衣', guide: 'Đọc giống chữ "i"' },
+        { char: 'w', sound: '乌', guide: 'Đọc giống chữ "u"' }
+      ],
+      finals: [
+        { char: 'a', sound: '啊', guide: 'Đọc như "a" tiếng Việt' },
+        { char: 'o', sound: '哦', guide: 'Đọc tròn môi "ô"' },
+        { char: 'e', sound: '鹅', guide: 'Đọc như "ơ/ưa"' },
+        { char: 'i', sound: '衣', guide: 'Đọc như "i"' },
+        { char: 'u', sound: '乌', guide: 'Đọc như "u"' },
+        { char: 'ü', sound: '鱼', guide: 'Tròn môi phát âm "i"' },
+        { char: 'ai', sound: '哀', guide: 'Đọc như "ai"' },
+        { char: 'ei', sound: '诶', guide: 'Đọc như "ây"' },
+        { char: 'ui', sound: '威', guide: 'Đọc như "uây"' },
+        { char: 'ao', sound: '熬', guide: 'Đọc như "ao"' },
+        { char: 'ou', sound: '欧', guide: 'Đọc như "âu"' },
+        { char: 'iu', sound: '优', guide: 'Đọc như "i-âu"' },
+        { char: 'ie', sound: '耶', guide: 'Đọc như "i-ê"' },
+        { char: 'üe', sound: '约', guide: 'Đọc như "uyê"' },
+        { char: 'er', sound: '耳', guide: 'Đọc "ơ" rồi cuộn lưỡi' },
+        { char: 'an', sound: '安', guide: 'Đọc như "an"' },
+        { char: 'en', sound: '恩', guide: 'Đọc như "ân"' },
+        { char: 'in', sound: '因', guide: 'Đọc như "in"' },
+        { char: 'un', sound: '温', guide: 'Đọc như "uân"' },
+        { char: 'ün', sound: '晕', guide: 'Đọc như "uyn"' },
+        { char: 'ang', sound: '昂', guide: 'Đọc như "ang"' },
+        { char: 'eng', sound: '鞥', guide: 'Đọc như "âng"' },
+        { char: 'ing', sound: '英', guide: 'Đọc như "inh"' },
+        { char: 'ong', sound: '翁', guide: 'Đọc như "ung"' }
+      ],
+      tones: [
+        { char: 'ā (Thanh 1)', sound: '妈', guide: 'Cao và ngang đều (55)' },
+        { char: 'á (Thanh 2)', sound: '麻', guide: 'Đi lên cao như dấu sắc (35)' },
+        { char: 'ǎ (Thanh 3)', sound: '马', guide: 'Xuống thấp rồi đi lên (214)' },
+        { char: 'à (Thanh 4)', sound: '骂', guide: 'Đi xuống dứt khoát từ cao (51)' }
+      ]
+    };
+
+    const VOCABULARY_DATA = [
+      { id: 'c01', topic: 'Chào hỏi', zh: '你好', py: 'nǐ hǎo', vi: 'Xin chào', pos: 'Cụm từ', exZh: '你好！很高兴认识你。', exVi: 'Xin chào! Rất vui được quen bạn.' },
+      { id: 'c02', topic: 'Chào hỏi', zh: '谢谢', py: 'xièxie', vi: 'Cảm ơn', pos: 'Động từ', exZh: '谢谢你的帮助。', exVi: 'Cảm ơn sự giúp đỡ của bạn.' },
+      { id: 'c03', topic: 'Chào hỏi', zh: '不客气', py: 'bú kèqi', vi: 'Đừng khách sáo / Không có gì', pos: 'Cụm từ', exZh: '不客气！', exVi: 'Đừng khách sáo!' },
+      { id: 'c04', topic: 'Chào hỏi', zh: '对不起', py: 'duìbuqǐ', vi: 'Xin lỗi', pos: 'Động từ', exZh: '对不起，我迟到了。', exVi: 'Xin lỗi, tôi đến muộn.' },
+      { id: 'c05', topic: 'Chào hỏi', zh: '没关系', py: 'méi guānxi', vi: 'Không sao đâu', pos: 'Cụm từ', exZh: '没关系，下次早点来。', exVi: 'Không sao, lần sau đến sớm hơn nhé.' },
+      { id: 'c06', topic: 'Chào hỏi', zh: '再见', py: 'zàijiàn', vi: 'Tạm biệt', pos: 'Động từ', exZh: '老师，再见！', exVi: 'Tạm biệt cô giáo!' },
+      { id: 'c07', topic: 'Chào hỏi', zh: '早上好', py: 'zǎoshang hǎo', vi: 'Chào buổi sáng', pos: 'Cụm từ', exZh: '大家早上好！', exVi: 'Chào buổi sáng mọi người!' },
+      { id: 'c08', topic: 'Chào hỏi', zh: '晚安', py: 'wǎn’ān', vi: 'Chúc ngủ ngon', pos: 'Cụm từ', exZh: '妈妈，晚安！', exVi: 'Mẹ ơi, ngủ ngon!' },
+      { id: 'c09', topic: 'Chào hỏi', zh: '请问', py: 'qǐngwèn', vi: 'Xin hỏi', pos: 'Động từ', exZh: '请问，洗手间在哪儿？', exVi: 'Xin hỏi nhà vệ sinh ở đâu?' },
+      { id: 'c10', topic: 'Chào hỏi', zh: '加油', py: 'jiāyóu', vi: 'Cố lên!', pos: 'Thán từ', exZh: '我们一起加油！', exVi: 'Chúng ta cùng cố lên!' },
+      { id: 'c11', topic: 'Gia đình', zh: '家', py: 'jiā', vi: 'Nhà / Gia đình', pos: 'Danh từ', exZh: '我家有四口人。', exVi: 'Nhà tôi có 4 người.' },
+      { id: 'c12', topic: 'Gia đình', zh: '爸爸', py: 'bàba', vi: 'Bố / Ba', pos: 'Danh từ', exZh: '爸爸在工作。', exVi: 'Bố đang làm việc.' },
+      { id: 'c13', topic: 'Gia đình', zh: '妈妈', py: 'māma', vi: 'Mẹ', pos: 'Danh từ', exZh: '妈妈做饭很好吃。', exVi: 'Mẹ nấu ăn rất ngon.' },
+      { id: 'c14', topic: 'Gia đình', zh: '哥哥', py: 'gēge', vi: 'Anh trai', pos: 'Danh từ', exZh: '哥哥是大学生。', exVi: 'Anh trai là sinh viên.' },
+      { id: 'c15', topic: 'Gia đình', zh: '姐姐', py: 'jiějie', vi: 'Chị gái', pos: 'Danh từ', exZh: '姐姐喜欢喝茶。', exVi: 'Chị gái thích uống trà.' },
+      { id: 'c16', topic: 'Gia đình', zh: '弟弟', py: 'dìdi', vi: 'Em trai', pos: 'Danh từ', exZh: '弟弟在学习中文。', exVi: 'Em trai đang học tiếng Trung.' },
+      { id: 'c17', topic: 'Gia đình', zh: '妹妹', py: 'mèimei', vi: 'Em gái', pos: 'Danh từ', exZh: '妹妹很可爱。', exVi: 'Em gái rất dễ thương.' },
+      { id: 'c18', topic: 'Gia đình', zh: '爷爷', py: 'yéye', vi: 'Ông nội', pos: 'Danh từ', exZh: '爷爷喜欢散步。', exVi: 'Ông nội thích đi dạo.' },
+      { id: 'c19', topic: 'Gia đình', zh: '奶奶', py: 'nǎinai', vi: 'Bà nội', pos: 'Danh từ', exZh: '奶奶身体很好。', exVi: 'Bà nội sức khỏe rất tốt.' },
+      { id: 'c20', topic: 'Gia đình', zh: '朋友', py: 'péngyou', vi: 'Bạn bè', pos: 'Danh từ', exZh: '她是我的好朋友。', exVi: 'Cô ấy là bạn thân của tôi.' },
+      { id: 'c21', topic: 'Số đếm', zh: '一', py: 'yī', vi: 'Một', pos: 'Số từ', exZh: '一杯咖啡。', exVi: 'Một ly cà phê.' },
+      { id: 'c22', topic: 'Số đếm', zh: '二', py: 'èr', vi: 'Hai', pos: 'Số từ', exZh: '二月很冷。', exVi: 'Tháng hai rất lạnh.' },
+      { id: 'c23', topic: 'Số đếm', zh: '三', py: 'sān', vi: 'Ba', pos: 'Số từ', exZh: '我每天学三个词。', exVi: 'Mỗi ngày tôi học 3 từ.' },
+      { id: 'c24', topic: 'Số đếm', zh: '四', py: 'sì', vi: 'Bốn', pos: 'Số từ', exZh: '我有四本书。', exVi: 'Tôi có 4 quyển sách.' },
+      { id: 'c25', topic: 'Số đếm', zh: '五', py: 'wǔ', vi: 'Năm', pos: 'Số từ', exZh: '现在五点钟。', exVi: 'Bây giờ là 5 giờ.' },
+      { id: 'c26', topic: 'Số đếm', zh: '六', py: 'liù', vi: 'Sáu', pos: 'Số từ', exZh: '星期六去公园。', exVi: 'Thứ bảy đi công viên.' },
+      { id: 'c27', topic: 'Số đếm', zh: '七', py: 'qī', vi: 'Bảy', pos: 'Số từ', exZh: '七点起床。', exVi: '7 giờ thức dậy.' },
+      { id: 'c28', topic: 'Số đếm', zh: '八', py: 'bā', vi: 'Tám', pos: 'Số từ', exZh: '八点上课。', exVi: '8 giờ vào học.' },
+      { id: 'c29', topic: 'Số đếm', zh: '九', py: 'jiǔ', vi: 'Chín', pos: 'Số từ', exZh: '九月开学。', exVi: 'Tháng chín khai giảng.' },
+      { id: 'c30', topic: 'Số đếm', zh: '十', py: 'shí', vi: 'Mười', pos: 'Số từ', exZh: '十个问题。', exVi: 'Mười câu hỏi.' },
+      { id: 'c31', topic: 'Đồ ăn & uống', zh: '水', py: 'shuǐ', vi: 'Nước', pos: 'Danh từ', exZh: '请给我一杯水。', exVi: 'Cho tôi một ly nước.' },
+      { id: 'c32', topic: 'Đồ ăn & uống', zh: '茶', py: 'chá', vi: 'Trà', pos: 'Danh từ', exZh: '我想喝茶。', exVi: 'Tôi muốn uống trà.' },
+      { id: 'c33', topic: 'Đồ ăn & uống', zh: '咖啡', py: 'kāfēi', vi: 'Cà phê', pos: 'Danh từ', exZh: '冰咖啡很好喝。', exVi: 'Cà phê đá rất ngon.' },
+      { id: 'c34', topic: 'Đồ ăn & uống', zh: '米饭', py: 'mǐfàn', vi: 'Cơm', pos: 'Danh từ', exZh: '我吃米饭。', exVi: 'Tôi ăn cơm.' },
+      { id: 'c35', topic: 'Đồ ăn & uống', zh: '面条', py: 'miàntiáo', vi: 'Mì', pos: 'Danh từ', exZh: '中午吃面条。', exVi: 'Buổi trưa ăn mì.' },
+      { id: 'c36', topic: 'Đồ ăn & uống', zh: '苹果', py: 'píngguǒ', vi: 'Quả táo', pos: 'Danh từ', exZh: '这个苹果很甜。', exVi: 'Quả táo này rất ngọt.' },
+      { id: 'c37', topic: 'Đồ ăn & uống', zh: '牛奶', py: 'niúnǎi', vi: 'Sữa bò', pos: 'Danh từ', exZh: '早上喝牛奶。', exVi: 'Buổi sáng uống sữa.' },
+      { id: 'c38', topic: 'Đồ ăn & uống', zh: '好吃', py: 'hǎochī', vi: 'Ngon', pos: 'Tính từ', exZh: '这个菜很好吃。', exVi: 'Món này rất ngon.' },
+      { id: 'c39', topic: 'Đồ ăn & uống', zh: '菜单', py: 'càidān', vi: 'Thực đơn', pos: 'Danh từ', exZh: '服务员，菜单！', exVi: 'Phục vụ ơi, cho xem menu!' },
+      { id: 'c40', topic: 'Đồ ăn & uống', zh: '买单', py: 'mǎidān', vi: 'Tính tiền', pos: 'Động từ', exZh: '请帮我买单。', exVi: 'Vui lòng tính tiền giúp tôi.' },
+      { id: 'c41', topic: 'Thời gian', zh: '今天', py: 'jīntiān', vi: 'Hôm nay', pos: 'Danh từ', exZh: '今天天气很好。', exVi: 'Hôm nay thời tiết rất đẹp.' },
+      { id: 'c42', topic: 'Thời gian', zh: '昨天', py: 'zuótiān', vi: 'Hôm qua', pos: 'Danh từ', exZh: '昨天我去书店了。', exVi: 'Hôm qua tôi đã đi hiệu sách.' },
+      { id: 'c43', topic: 'Thời gian', zh: '明天', py: 'míngtiān', vi: 'Ngày mai', pos: 'Danh từ', exZh: '明天见！', exVi: 'Ngày mai gặp lại!' },
+      { id: 'c44', topic: 'Thời gian', zh: '现在', py: 'xiànzài', vi: 'Bây giờ', pos: 'Danh từ', exZh: '现在几点了？', exVi: 'Bây giờ mấy giờ rồi?' },
+      { id: 'c45', topic: 'Thời gian', zh: '每天', py: 'měitiān', vi: 'Mỗi ngày', pos: 'Danh từ', exZh: '我每天学习中文。', exVi: 'Mỗi ngày tôi đều học tiếng Trung.' },
+      { id: 'c46', topic: 'Thời gian', zh: '周末', py: 'zhōumò', vi: 'Cuối tuần', pos: 'Danh từ', exZh: '周末你去哪儿？', exVi: 'Cuối tuần bạn đi đâu?' },
+      { id: 'c47', topic: 'Thời gian', zh: '时间', py: 'shíjiān', vi: 'Thời gian', pos: 'Danh từ', exZh: '你有时间吗？', exVi: 'Bạn có thời gian không?' },
+      { id: 'c48', topic: 'Thời gian', zh: '上午', py: 'shàngwǔ', vi: 'Buổi sáng', pos: 'Danh từ', exZh: '上午我有课。', exVi: 'Buổi sáng tôi có tiết học.' },
+      { id: 'c49', topic: 'Thời gian', zh: '下午', py: 'xiàwǔ', vi: 'Buổi chiều', pos: 'Danh từ', exZh: '下午去跑步。', exVi: 'Buổi chiều đi chạy bộ.' },
+      { id: 'c50', topic: 'Thời gian', zh: '晚上', py: 'wǎnshang', vi: 'Buổi tối', pos: 'Danh từ', exZh: '晚上在家看书。', exVi: 'Buổi tối ở nhà đọc sách.' },
+      { id: 'c51', topic: 'Hoạt động', zh: '学习', py: 'xuéxí', vi: 'Học tập', pos: 'Động từ', exZh: '我在学习汉语。', exVi: 'Tôi đang học tiếng Trung.' },
+      { id: 'c52', topic: 'Hoạt động', zh: '工作', py: 'gōngzuò', vi: 'Làm việc', pos: 'Động từ', exZh: '我在公司工作。', exVi: 'Tôi làm việc ở công ty.' },
+      { id: 'c53', topic: 'Hoạt động', zh: '喜欢', py: 'xǐhuan', vi: 'Thích', pos: 'Động từ', exZh: '我喜欢小狗。', exVi: 'Tôi thích chó con.' },
+      { id: 'c54', topic: 'Hoạt động', zh: '去', py: 'qù', vi: 'Đi', pos: 'Động từ', exZh: '我去学校。', exVi: 'Tôi đi đến trường.' },
+      { id: 'c55', topic: 'Hoạt động', zh: '买', py: 'mǎi', vi: 'Mua', pos: 'Động từ', exZh: '我想买这本书。', exVi: 'Tôi muốn mua quyển sách này.' },
+      { id: 'c56', topic: 'Hoạt động', zh: '看书', py: 'kàn shū', vi: 'Đọc sách', pos: 'Động từ', exZh: '我喜欢在图书馆看书。', exVi: 'Tôi thích đọc sách ở thư viện.' },
+      { id: 'c57', topic: 'Hoạt động', zh: '睡觉', py: 'shuìjiào', vi: 'Đi ngủ', pos: 'Động từ', exZh: '十一点睡觉。', exVi: '11 giờ đi ngủ.' },
+      { id: 'c58', topic: 'Hoạt động', zh: '学校', py: 'xuéxiào', vi: 'Trường học', pos: 'Danh từ', exZh: '学校很大。', exVi: 'Trường học rất lớn.' },
+      { id: 'c59', topic: 'Hoạt động', zh: '商店', py: 'shāngdiàn', vi: 'Cửa hàng', pos: 'Danh từ', exZh: '去商店买东西。', exVi: 'Đi cửa hàng mua đồ.' },
+      { id: 'c60', topic: 'Hoạt động', zh: '医院', py: 'yīyuàn', vi: 'Bệnh viện', pos: 'Danh từ', exZh: '医院在前面。', exVi: 'Bệnh viện ở phía trước.' }
+    ];
+
+    const GRAMMAR_DATA = [
+      { id: 'g01', title: '是 (shì)', subtitle: 'Là', meaning: 'Dùng để nối chủ ngữ và danh từ định nghĩa ("...là...").', formula: 'Chủ ngữ + 是 + Danh từ', examples: [{ zh: '我是越南人。', py: 'Wǒ shì Yuènán rén.', vi: 'Tôi là người Việt Nam.' }, { zh: '他是老师。', py: 'Tā shì lǎoshī.', vi: 'Anh ấy là giáo viên.' }] },
+      { id: 'g02', title: '的 (de)', subtitle: 'Của / Trợ từ kết cấu', meaning: 'Chỉ quan hệ sở hữu hoặc bổ nghĩa.', formula: 'A + 的 + B (B của A)', examples: [{ zh: '我的书。', py: 'Wǒ de shū.', vi: 'Sách của tôi.' }, { zh: '妈妈做的菜。', py: 'Māma zuò de cài.', vi: 'Món mẹ nấu.' }] },
+      { id: 'g03', title: '吗 (ma)', subtitle: 'Câu hỏi Có/Không', meaning: 'Đặt cuối câu trần thuật để biến thành câu hỏi.', formula: 'Câu trần thuật + 吗？', examples: [{ zh: '你好吗？', py: 'Nǐ hǎo ma?', vi: 'Bạn khỏe không?' }, { zh: '你是学生吗？', py: 'Nǐ shì xuésheng ma?', vi: 'Bạn là học sinh phải không?' }] },
+      { id: 'g04', title: '不 (bù)', subtitle: 'Không (phủ định)', meaning: 'Phủ định hành động hoặc trạng thái ở hiện tại/tương lai.', formula: '不 + Động từ / Tính từ', examples: [{ zh: '我不喝咖啡。', py: 'Wǒ bù hē kāfēi.', vi: 'Tôi không uống cà phê.' }, { zh: '今天不冷。', py: 'Jīntiān bù lěng.', vi: 'Hôm nay không lạnh.' }] },
+      { id: 'g05', title: '有 / 没有', subtitle: 'Có / Không có', meaning: 'Chỉ sự sở hữu hoặc tồn tại.', formula: 'A + 有 / 没有 + B', examples: [{ zh: '我有小狗。', py: 'Wǒ yǒu xiǎo gǒu.', vi: 'Tôi có chó con.' }, { zh: '我没有时间。', py: 'Wǒ méiyǒu shíjiān.', vi: 'Tôi không có thời gian.' }] },
+      { id: 'g06', title: '在 (zài)', subtitle: 'Ở / Đang', meaning: 'Chỉ vị trí tồn tại hoặc hành động đang diễn ra.', formula: '在 + Địa điểm / 在 + Động từ', examples: [{ zh: '我在家。', py: 'Wǒ zài jiā.', vi: 'Tôi ở nhà.' }, { zh: '我在学习。', py: 'Wǒ zài xuéxí.', vi: 'Tôi đang học.' }] },
+      { id: 'g07', title: '想 (xiǎng)', subtitle: 'Muốn', meaning: 'Diễn tả mong muốn làm một việc gì đó.', formula: 'Chủ ngữ + 想 + Động từ', examples: [{ zh: '我想喝茶。', py: 'Wǒ xiǎng hē chá.', vi: 'Tôi muốn uống trà.' }, { zh: '我想去中国。', py: 'Wǒ xiǎng qù Zhōngguó.', vi: 'Tôi muốn đi Trung Quốc.' }] },
+      { id: 'g08', title: '了 (le)', subtitle: 'Đã / Rồi', meaning: 'Biểu thị hành động đã hoàn thành hoặc sự thay đổi.', formula: 'Động từ + 了 / Cuối câu + 了', examples: [{ zh: '我吃了饭。', py: 'Wǒ chī le fàn.', vi: 'Tôi đã ăn cơm rồi.' }, { zh: '现在五点了。', py: 'Xiànzài wǔ diǎn le.', vi: 'Bây giờ 5 giờ rồi.' }] },
+      { id: 'g09', title: '很 (hěn)', subtitle: 'Rất (nối tính từ)', meaning: 'Đứng trước tính từ trong câu miêu tả.', formula: 'Chủ ngữ + 很 + Tính từ', examples: [{ zh: '她很漂亮。', py: 'Tā hěn piàoliang.', vi: 'Cô ấy rất xinh.' }, { zh: '汉语很好玩。', py: 'Hànyǔ hěn hǎowán.', vi: 'Tiếng Trung rất thú vị.' }] },
+      { id: 'g10', title: '这 / 那', subtitle: 'Này / Kia', meaning: 'Đại từ chỉ định gần (这) và xa (那).', formula: '这 / 那 + Lượng từ + Danh từ', examples: [{ zh: '这是什么？', py: 'Zhè shì shénme?', vi: 'Đây là cái gì?' }, { zh: '那本书很好。', py: 'Nà běn shū hěn hǎo.', vi: 'Quyển sách kia rất hay.' }] }
+    ];
+
+    const PRACTICE_MODES = [
+      { key: 'mixed', label: 'Tổng hợp' },
+      { key: 'zh2vi', label: 'Trung -> Việt' },
+      { key: 'vi2zh', label: 'Việt -> Trung' }
+    ];
+
+    function getTodayDateKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function createDefaultState() {
+      return {
+        username: 'Minh',
+        userAvatarDataUrl: DEFAULT_AVATAR_DATA_URL,
+        dailyGoal: 3,
+        speechRate: 1,
+        streakCount: 1,
+        lastActiveDate: getTodayDateKey(),
+        learnedVocabIds: [],
+        learnedTodayDate: getTodayDateKey(),
+        learnedTodayIds: [],
+        favoriteVocabIds: [],
+        completedGrammarIds: [],
+        activeGrammarId: 'g01',
+        practiceHistory: [],
+        activeTab: 'home'
+      };
+    }
+
+    function loadState() {
+      const fallback = createDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        const merged = { ...fallback, ...parsed };
+        if (merged.learnedTodayDate !== getTodayDateKey()) {
+          merged.learnedTodayDate = getTodayDateKey();
+          merged.learnedTodayIds = [];
+        }
+        return merged;
+      } catch {
+        return fallback;
+      }
+    }
+
+    let appState = loadState();
+    let pinyinTab = 'initials';
+    let vocabTopicFilter = 'Tất cả';
+    let vocabQuickFilter = 'all';
+    let quickDictMode = 'vi2zh';
+    let currentPracticeMode = 'mixed';
+    let currentQuizSession = null;
+    let poodleAnimRaf = null;
+    let poodleEntities = [];
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function speakChinese(text) {
+      if (!text) return;
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt chưa hỗ trợ phát âm tiếng Trung.');
+        return;
+      }
+      const synth = window.speechSynthesis;
+      if (synth.paused) synth.resume();
+      if (synth.speaking || synth.pending) synth.cancel();
+      const utter = new SpeechSynthesisUtterance(String(text));
+      utter.lang = 'zh-CN';
+      utter.rate = Number(appState.speechRate || 1);
+      const voices = synth.getVoices() || [];
+      const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('zh'));
+      if (zhVoice) utter.voice = zhVoice;
+      setTimeout(() => { try { synth.speak(utter); } catch {} }, 40);
+    }
+
+    function setSpeechRate(rate) {
+      appState.speechRate = Number(rate);
+      saveState();
+      syncSpeechRateButtons();
+      showToast(`Tốc độ đọc: ${rate}x`);
+    }
+
+    function syncSpeechRateButtons() {
+      document.querySelectorAll('[data-speed]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-speed')) === Number(appState.speechRate || 1));
+      });
+    }
+
+    function syncAvatars() {
+      document.querySelectorAll('img.hanzi-logo-img').forEach(img => img.src = DEFAULT_AVATAR_DATA_URL);
+      const userImg = document.getElementById('user-profile-avatar-img');
+      if (userImg) userImg.src = appState.userAvatarDataUrl || DEFAULT_AVATAR_DATA_URL;
+      const appleIcon = document.getElementById('apple-touch-icon-link');
+      if (appleIcon) appleIcon.setAttribute('href', DEFAULT_AVATAR_DATA_URL);
+    }
+
+    function triggerUserAvatarUpload() {
+      document.getElementById('user-avatar-file-input')?.click();
+    }
+
+    function handleUserAvatarFileChange(event) {
+      const file = event?.target?.files?.[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        appState.userAvatarDataUrl = e.target.result;
+        saveState();
+        syncAvatars();
+        showToast('Đã cập nhật ảnh đại diện!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetUserAvatarToDefault() {
+      appState.userAvatarDataUrl = DEFAULT_AVATAR_DATA_URL;
+      saveState();
+      syncAvatars();
+      showToast('Đã khôi phục ảnh gốc');
+    }
+
+    function openNameModal() {
+      document.getElementById('name-editor-box').classList.remove('hidden');
+      document.getElementById('input-username').value = appState.username || '';
+    }
+    function closeNameModal() { document.getElementById('name-editor-box').classList.add('hidden'); }
+    function saveUsername() {
+      const v = document.getElementById('input-username').value.trim();
+      if (!v) return;
+      appState.username = v;
+      saveState();
+      closeNameModal();
+      renderHome();
+      showToast(`Xin chào, ${v}!`);
+    }
+
+    function adjustDailyGoal(delta) {
+      appState.dailyGoal = Math.max(1, Math.min(30, Number(appState.dailyGoal || 3) + delta));
+      saveState();
+      renderHome();
+      showToast(`Mục tiêu: ${appState.dailyGoal} từ mới/ngày`);
+    }
+
+    function switchTab(tab) {
+      const tabs = ['home', 'alphabet', 'vocab', 'grammar', 'practice'];
+      appState.activeTab = tabs.includes(tab) ? tab : 'home';
+      saveState();
+      tabs.forEach(t => {
+        document.getElementById(`view-${t}`)?.classList.toggle('hidden', t !== appState.activeTab);
+        document.getElementById(`tab-${t}`)?.classList.toggle('active', t === appState.activeTab);
+      });
+      if (tab === 'home') renderHome();
+      if (tab === 'alphabet') renderPinyin();
+      if (tab === 'vocab') renderVocabulary();
+      if (tab === 'grammar') renderGrammar();
+      if (tab === 'practice') {
+        if (!currentQuizSession) startPracticeQuiz(false);
+        else renderQuizQuestion();
+        renderPracticeHistory();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function continueLearning() { switchTab('vocab'); }
+
+    function renderHome() {
+      document.getElementById('greeting-title').textContent = `Xin chào, ${appState.username}!`;
+      document.getElementById('header-streak-count').textContent = `${appState.streakCount} ngày`;
+      document.getElementById('stat-streak').textContent = appState.streakCount;
+      document.getElementById('stat-vocab-learned').textContent = appState.learnedVocabIds.length;
+      document.getElementById('stat-vocab-total').textContent = `/ ${VOCABULARY_DATA.length} từ`;
+      document.getElementById('stat-grammar-done').textContent = appState.completedGrammarIds.length;
+      document.getElementById('stat-grammar-total').textContent = `/ ${GRAMMAR_DATA.length} cấu trúc`;
+
+      const goal = Math.max(1, Number(appState.dailyGoal || 3));
+      const todayCount = appState.learnedTodayIds.length;
+      const pct = Math.min(100, Math.round((todayCount / goal) * 100));
+      document.getElementById('daily-goal-target').textContent = goal;
+      document.getElementById('daily-goal-progress-text').textContent = `${todayCount} / ${goal} (${pct}%)`;
+      document.getElementById('daily-goal-bar').style.width = `${pct}%`;
+      document.getElementById('daily-goal-status').textContent =
+        todayCount >= goal ? 'Xuất sắc! Bạn đã hoàn thành mục tiêu hôm nay.' : `Còn ${goal - todayCount} từ nữa là xong mục tiêu ngày!`;
+
+      const wotd = VOCABULARY_DATA[new Date().getDate() % VOCABULARY_DATA.length];
+      document.getElementById('wotd-topic').textContent = wotd.topic;
+      const learned = appState.learnedVocabIds.includes(wotd.id);
+      document.getElementById('word-of-the-day-box').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <span class="text-3xl font-extrabold text-[#1C1917] hanzi-text">${escapeHtml(wotd.zh)}</span>
+              <span class="text-sm font-bold text-[#9A3412]">[${escapeHtml(wotd.py)}]</span>
+            </div>
+            <p class="text-base font-extrabold text-[#1C1917] mt-1">${escapeHtml(wotd.vi)}</p>
+            <p class="text-xs text-[#44403C] mt-0.5"><span class="hanzi-text font-bold">${escapeHtml(wotd.exZh)}</span> — ${escapeHtml(wotd.exVi)}</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick='speakChinese(${JSON.stringify(wotd.zh)})' class="btn-ghost">Nghe</button>
+            <button type="button" onclick="toggleVocabLearned('${wotd.id}')" class="${learned ? 'btn-soft' : 'btn-primary'}">${learned ? 'Đã học' : 'Đánh dấu học'}</button>
+          </div>
+        </div>`;
+    }
+
+    function setPinyinTab(tab) {
+      pinyinTab = tab;
+      document.querySelectorAll('[data-pin-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-pin-tab') === tab));
+      renderPinyin();
+    }
+
+    function renderPinyin() {
+      const list = PINYIN_DATA[pinyinTab] || [];
+      document.getElementById('pinyin-grid').innerHTML = list.map(item => `
+        <button type="button" onclick='speakChinese(${JSON.stringify(item.sound)})' class="hanzi-card p-4 text-left hover:border-[#EA580C] cursor-pointer flex flex-col justify-between gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl font-extrabold text-[#1C1917]">${escapeHtml(item.char)}</span>
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-[#FFEDD5] text-[#7C2D12] hanzi-text">${escapeHtml(item.sound)}</span>
+          </div>
+          <p class="text-xs font-semibold text-[#44403C]">${escapeHtml(item.guide)}</p>
+        </button>
+      `).join('');
+    }
+
+    function setVocabQuickFilter(f) {
+      vocabQuickFilter = f;
+      document.querySelectorAll('[data-vfilter]').forEach(b => b.classList.toggle('active', b.getAttribute('data-vfilter') === f));
+      renderVocabulary();
+    }
+
+    function toggleVocabFavorite(id) {
+      const i = appState.favoriteVocabIds.indexOf(id);
+      if (i >= 0) appState.favoriteVocabIds.splice(i, 1);
+      else appState.favoriteVocabIds.push(id);
+      saveState();
+      renderVocabulary();
+    }
+
+    function toggleVocabLearned(id) {
+      const i = appState.learnedVocabIds.indexOf(id);
+      if (i >= 0) {
+        appState.learnedVocabIds.splice(i, 1);
+        appState.learnedTodayIds = appState.learnedTodayIds.filter(x => x !== id);
+      } else {
+        appState.learnedVocabIds.push(id);
+        if (!appState.learnedTodayIds.includes(id)) appState.learnedTodayIds.push(id);
+        showToast('Đã lưu vào tiến độ hôm nay!');
+      }
+      saveState();
+      renderHome();
+      renderVocabulary();
+    }
+
+    function renderVocabulary() {
+      const topics = ['Tất cả', ...new Set(VOCABULARY_DATA.map(v => v.topic))];
+      document.getElementById('vocab-topic-chips').innerHTML = topics.map(t =>
+        `<button type="button" onclick='vocabTopicFilter=${JSON.stringify(t)};renderVocabulary()' class="chip-btn ${vocabTopicFilter === t ? 'active' : ''}">${escapeHtml(t)}</button>`
+      ).join('');
+
+      const q = (document.getElementById('vocab-search-input').value || '').trim().toLowerCase();
+      const filtered = VOCABULARY_DATA.filter(v => {
+        if (vocabTopicFilter !== 'Tất cả' && v.topic !== vocabTopicFilter) return false;
+        const fav = appState.favoriteVocabIds.includes(v.id);
+        const lrn = appState.learnedVocabIds.includes(v.id);
+        if (vocabQuickFilter === 'favorite' && !fav) return false;
+        if (vocabQuickFilter === 'learned' && !lrn) return false;
+        if (vocabQuickFilter === 'unlearned' && lrn) return false;
+        if (!q) return true;
+        return v.zh.includes(q) || v.py.toLowerCase().includes(q) || v.vi.toLowerCase().includes(q);
+      });
+
+      document.getElementById('vocab-filter-counter').textContent = `${filtered.length} từ`;
+      document.getElementById('vocab-list').innerHTML = filtered.map(v => {
+        const fav = appState.favoriteVocabIds.includes(v.id);
+        const lrn = appState.learnedVocabIds.includes(v.id);
+        return `
+          <article class="hanzi-card p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex justify-between gap-2">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFF7ED] text-[#9A3412] border border-[#EA580C]/20">${escapeHtml(v.topic)}</span>
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFEDD5] text-[#7C2D12]">${escapeHtml(v.pos)}</span>
+              </div>
+              <div class="mt-2.5 flex items-baseline justify-between gap-2">
+                <div>
+                  <h3 class="text-2xl font-extrabold text-[#1C1917] hanzi-text">${escapeHtml(v.zh)}</h3>
+                  <p class="text-xs font-bold text-[#9A3412]">${escapeHtml(v.py)}</p>
+                </div>
+                <p class="text-base font-extrabold text-[#1C1917] text-right">${escapeHtml(v.vi)}</p>
+              </div>
+              <p class="mt-2.5 p-2.5 rounded-xl bg-[#FFF7ED] text-xs text-[#44403C]"><strong class="hanzi-text text-[#1C1917]">${escapeHtml(v.exZh)}</strong><br/>${escapeHtml(v.exVi)}</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick='speakChinese(${JSON.stringify(v.zh)})' class="btn-ghost flex-1">Nghe</button>
+              <button type="button" onclick="toggleVocabFavorite('${v.id}')" class="px-3 rounded-xl border border-[#EA580C]/25 ${fav ? 'bg-[#FED7AA]' : 'bg-white'} cursor-pointer">${fav ? '♥' : '♡'}</button>
+              <button type="button" onclick="toggleVocabLearned('${v.id}')" class="px-3 rounded-xl text-xs font-extrabold cursor-pointer ${lrn ? 'bg-[#FFEDD5] text-[#7C2D12] border border-[#FB923C]' : 'bg-[#EA580C] text-white'}">${lrn ? 'Đã học' : 'Học'}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderGrammar() {
+      const current = GRAMMAR_DATA.find(g => g.id === appState.activeGrammarId) || GRAMMAR_DATA[0];
+      document.getElementById('grammar-progress-pill').textContent = `${appState.completedGrammarIds.length}/${GRAMMAR_DATA.length} xong`;
+      document.getElementById('grammar-selector-chips').innerHTML = GRAMMAR_DATA.map(g =>
+        `<button type="button" onclick="appState.activeGrammarId='${g.id}';saveState();renderGrammar()" class="chip-btn ${g.id === current.id ? 'active' : ''}">${appState.completedGrammarIds.includes(g.id) ? '✓ ' : ''}${escapeHtml(g.title)}</button>`
+      ).join('');
+      const done = appState.completedGrammarIds.includes(current.id);
+      document.getElementById('grammar-detail-card').innerHTML = `
+        <div class="flex justify-between items-start gap-2 flex-wrap border-b border-[#EA580C]/15 pb-3">
+          <div>
+            <h3 class="text-2xl font-extrabold text-[#1C1917] hanzi-text">${escapeHtml(current.title)} — ${escapeHtml(current.subtitle)}</h3>
+            <p class="text-sm text-[#44403C] font-semibold mt-1">${escapeHtml(current.meaning)}</p>
+          </div>
+          <button type="button" onclick="toggleGrammarDone('${current.id}')" class="${done ? 'btn-soft' : 'btn-primary'}">${done ? 'Đã hoàn thành' : 'Đánh dấu xong'}</button>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-[#EA580C] text-white text-sm font-bold">${escapeHtml(current.formula)}</div>
+        <div class="space-y-2">
+          ${current.examples.map(ex => `
+            <div class="p-3 rounded-2xl bg-[#FFF7ED] flex items-center justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-[#1C1917] hanzi-text">${escapeHtml(ex.zh)}</p>
+                <p class="text-xs text-[#44403C]">${escapeHtml(ex.py)} · ${escapeHtml(ex.vi)}</p>
+              </div>
+              <button type="button" onclick='speakChinese(${JSON.stringify(ex.zh)})' class="btn-ghost shrink-0">Nghe</button>
+            </div>
+          `).join('')}
+        </div>`;
+    }
+
+    function toggleGrammarDone(id) {
+      const i = appState.completedGrammarIds.indexOf(id);
+      if (i >= 0) appState.completedGrammarIds.splice(i, 1);
+      else appState.completedGrammarIds.push(id);
+      saveState();
+      renderHome();
+      renderGrammar();
+    }
+
+    function openQuickDictModal() {
+      document.getElementById('quick-dict-modal').classList.remove('hidden');
+      syncSpeechRateButtons();
+      renderQuickDictResults();
+    }
+    function closeQuickDictModal() { document.getElementById('quick-dict-modal').classList.add('hidden'); }
+    function setQuickDictMode(m) {
+      quickDictMode = m;
+      document.getElementById('quick-dict-mode-vi2zh').classList.toggle('active', m === 'vi2zh');
+      document.getElementById('quick-dict-mode-zh2vi').classList.toggle('active', m === 'zh2vi');
+      renderQuickDictResults();
+    }
+    function renderQuickDictResults() {
+      const q = (document.getElementById('quick-dict-input').value || '').trim().toLowerCase();
+      const matches = VOCABULARY_DATA.filter(v => !q || (quickDictMode === 'vi2zh' ? v.vi.toLowerCase().includes(q) : (v.zh.includes(q) || v.py.toLowerCase().includes(q)))).slice(0, 20);
+      document.getElementById('quick-dict-results').innerHTML = matches.map(v => `
+        <div class="p-3 rounded-2xl bg-[#FFF7ED] flex items-center justify-between gap-2">
+          <div>
+            <p class="font-extrabold text-[#1C1917] hanzi-text">${escapeHtml(v.zh)} <span class="text-xs text-[#9A3412]">[${escapeHtml(v.py)}]</span></p>
+            <p class="text-xs font-bold text-[#44403C]">${escapeHtml(v.vi)}</p>
+          </div>
+          <button type="button" onclick='speakChinese(${JSON.stringify(v.zh)})' class="btn-ghost">Nghe</button>
+        </div>`).join('');
+    }
+
+    function shuffle(a) { return a.slice().sort(() => Math.random() - 0.5); }
+
+    function startPracticeQuiz(notify) {
+      document.getElementById('practice-mode-chips').innerHTML = PRACTICE_MODES.map(m =>
+        `<button type="button" onclick="currentPracticeMode='${m.key}';startPracticeQuiz(true)" class="chip-btn ${currentPracticeMode === m.key ? 'active' : ''}">${m.label}</button>`
+      ).join('');
+      const qs = shuffle(VOCABULARY_DATA).slice(0, 10).map((item, idx) => {
+        const type = currentPracticeMode === 'mixed' ? (idx % 2 === 0 ? 'zh2vi' : 'vi2zh') : currentPracticeMode;
+        const distractors = shuffle(VOCABULARY_DATA.filter(v => v.id !== item.id)).slice(0, 3);
+        return {
+          prompt: type === 'zh2vi' ? item.zh : item.vi,
+          sub: type === 'zh2vi' ? `Pinyin: ${item.py}` : `Loại từ: ${item.pos}`,
+          speak: type === 'zh2vi' ? item.zh : null,
+          options: shuffle([item, ...distractors]).map(x => type === 'zh2vi' ? x.vi : x.zh),
+          answer: type === 'zh2vi' ? item.vi : item.zh,
+          submitted: false,
+          isCorrect: false
+        };
+      });
+      currentQuizSession = { questions: qs, idx: 0, correct: 0, completed: false };
+      renderQuizQuestion();
+      if (notify) showToast('Đã tạo bộ 10 câu luyện tập mới!');
+    }
+
+    function submitQuizAnswer(opt) {
+      const q = currentQuizSession.questions[currentQuizSession.idx];
+      if (!q || q.submitted) return;
+      q.submitted = true;
+      q.chosen = opt;
+      q.isCorrect = opt === q.answer;
+      if (q.isCorrect) currentQuizSession.correct++;
+      renderQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      if (!currentQuizSession) return;
+      if (currentQuizSession.idx < currentQuizSession.questions.length - 1) {
+        currentQuizSession.idx += 1;
+        renderQuizQuestion();
+      } else {
+        currentQuizSession.completed = true;
+        const total = currentQuizSession.questions.length;
+        const correct = currentQuizSession.correct;
+        const pct = Math.round((correct / total) * 100);
+        appState.practiceHistory.unshift({
+          date: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+          correct,
+          total,
+          pct
+        });
+        appState.practiceHistory = appState.practiceHistory.slice(0, 20);
+        saveState();
+        renderQuizSummary();
+        renderPracticeHistory();
+      }
+    }
+
+    function renderQuizQuestion() {
+      const box = document.getElementById('practice-quiz-container');
+      if (!currentQuizSession || currentQuizSession.completed) return;
+      const q = currentQuizSession.questions[currentQuizSession.idx];
+      box.innerHTML = `
+        <div class="flex justify-between text-xs font-bold text-[#9A3412] mb-3">
+          <span>Câu ${currentQuizSession.idx + 1} / 10</span>
+          <span>Đúng: ${currentQuizSession.correct}</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-2xl font-extrabold text-[#1C1917] hanzi-text">${escapeHtml(q.prompt)}</h3>
+            <p class="text-xs text-[#44403C]">${escapeHtml(q.sub)}</p>
+          </div>
+          ${q.speak ? `<button type="button" onclick='speakChinese(${JSON.stringify(q.speak)})' class="btn-ghost">Nghe</button>` : ''}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${q.options.map(opt => {
+            let cls = 'bg-white border-[#EA580C]/20 text-[#1C1917]';
+            if (q.submitted) {
+              if (opt === q.answer) cls = 'bg-[#FFEDD5] border-[#EA580C] font-extrabold';
+              else if (opt === q.chosen) cls = 'bg-stone-100 border-stone-300 text-stone-500';
+            }
+            return `<button type="button" ${q.submitted ? 'disabled' : ''} onclick='submitQuizAnswer(${JSON.stringify(opt)})' class="p-3.5 rounded-2xl border text-left text-sm font-semibold cursor-pointer hanzi-text ${cls}">${escapeHtml(opt)}</button>`;
+          }).join('')}
+        </div>
+        ${q.submitted ? `<div class="mt-4 flex justify-between items-center gap-2 flex-wrap"><span class="text-sm font-extrabold text-[#9A3412]">${q.isCorrect ? 'Chính xác!' : 'Đáp án đúng: ' + escapeHtml(q.answer)}</span><button type="button" onclick="nextQuizQuestion()" class="btn-primary">${currentQuizSession.idx < 9 ? 'Câu tiếp theo' : 'Xem kết quả & đàn Poodle!'}</button></div>` : ''}
+      `;
+    }
+
+    function renderQuizSummary() {
+      const c = currentQuizSession.correct;
+      const pct = Math.round((c / 10) * 100);
+      document.getElementById('practice-quiz-container').innerHTML = `
+        <div class="text-center py-4 space-y-3">
+          <h3 class="text-3xl font-extrabold text-[#EA580C]">${c} / 10 câu đúng (${pct}%)</h3>
+          <p class="text-sm font-semibold text-[#44403C]">Chị Hằng giỏi quá! Chúng Chó chúc mừng Chị!</p>
+          <button type="button" onclick="startPracticeQuiz(true)" class="btn-primary">Làm lại 10 câu mới</button>
+        </div>`;
+      openCelebrationModal(c, 10, pct);
+    }
+
+    function renderPracticeHistory() {
+      const el = document.getElementById('practice-history-list');
+      if (!appState.practiceHistory.length) {
+        el.innerHTML = `<p class="text-xs text-[#44403C]">Chưa có lịch sử luyện tập.</p>`;
+        return;
+      }
+      el.innerHTML = appState.practiceHistory.map(h => `
+        <div class="p-3 rounded-2xl bg-[#FFF7ED] flex justify-between text-xs font-bold text-[#1C1917]">
+          <span>Lúc ${escapeHtml(h.date)}</span>
+          <span class="text-[#9A3412]">${h.correct}/${h.total} (${h.pct}%)</span>
+        </div>`).join('');
+    }
+    function clearPracticeHistory() { appState.practiceHistory = []; saveState(); renderPracticeHistory(); }
+
+    function openCelebrationModal(correctCount, total, pct) {
+      const modal = document.getElementById('celebration-modal');
+      document.getElementById('celebration-score').textContent = `${correctCount} / ${total} câu đúng (${pct}%)`;
+      document.getElementById('celebration-title').textContent = 'Chị Hằng giỏi quá! Chúng Chó chúc mừng Chị!';
+      modal.classList.remove('hidden');
+      startPoodleParade(correctCount);
+    }
+
+    function closeCelebrationModal() {
+      document.getElementById('celebration-modal').classList.add('hidden');
+      if (poodleAnimRaf) { cancelAnimationFrame(poodleAnimRaf); poodleAnimRaf = null; }
+      const stage = document.getElementById('poodle-stage');
+      if (stage) stage.innerHTML = '';
+      poodleEntities = [];
+    }
+
+    function startPoodleParade(count) {
+      const stage = document.getElementById('poodle-stage');
+      if (!stage) return;
+      stage.innerHTML = '';
+      poodleEntities = [];
+      if (count <= 0) return;
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'poodle-runner';
+        el.innerHTML = POODLE_SVG;
+        stage.appendChild(el);
+
+        const x = Math.random() * Math.max(100, w - 110);
+        const y = Math.random() * Math.max(100, h - 110);
+        const speed = 1.6 + Math.random() * 2.2;
+        const angle = Math.random() * Math.PI * 2;
+        poodleEntities.push({
+          el,
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed
+        });
+      }
+
+      const tick = () => {
+        const maxW = Math.max(0, window.innerWidth - 112);
+        const maxH = Math.max(0, window.innerHeight - 112);
+        for (const p of poodleEntities) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x <= 0 || p.x >= maxW) p.vx *= -1;
+          if (p.y <= 0 || p.y >= maxH) p.vy *= -1;
+          const flip = p.vx >= 0 ? 1 : -1;
+          p.el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) scaleX(${flip})`;
+        }
+        poodleAnimRaf = requestAnimationFrame(tick);
+      };
+      if (poodleAnimRaf) cancelAnimationFrame(poodleAnimRaf);
+      tick();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        syncAvatars();
+        syncSpeechRateButtons();
+        renderHome();
+        renderPinyin();
+        renderVocabulary();
+        renderGrammar();
+        startPracticeQuiz(false);
+        renderPracticeHistory();
+        switchTab(appState.activeTab || 'home');
+      } catch (err) {
+        console.error('Hanzi init error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
